@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Website simulasi kriptografi: Modifikasi Hill Cipher dengan Dynamic Ciphertext Chaining" />
+  <title><%= title %> | Simulasi Hill Cipher</title>
+
+  <!-- CSS utama -->
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Favicon opsional -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="/" class="navbar-brand">
+        <span class="brand-icon">🔐</span>
+        <span class="brand-text">
+          <strong>Simulasi Hill Cipher</strong>
+          <small>Modifikasi + Dynamic Chaining</small>
+        </span>
+      </a>
+
+      <button class="navbar-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="navbar-menu" id="navMenu">
+        <a href="/"          class="nav-link <%= active === 'home' ? 'active' : '' %>">Beranda</a>
+        <a href="/encrypt"   class="nav-link <%= active === 'encrypt' ? 'active' : '' %>">Enkripsi</a>
+        <a href="/decrypt"   class="nav-link <%= active === 'decrypt' ? 'active' : '' %>">Dekripsi</a>
+        <a href="/simulation" class="nav-link <%= active === 'simulation' ? 'active' : '' %>">Simulasi</a>
+        <a href="/testing"   class="nav-link <%= active === 'testing' ? 'active' : '' %>">Pengujian</a>
+        <a href="/about"     class="nav-link <%= active === 'about' ? 'active' : '' %>">Tentang Algoritma</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="main-content">

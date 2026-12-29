@@ -1,0 +1,377 @@
+<%- include('partials/header', { title: title, active: active }) %>
+
+<h2 class="section-title">Tentang Algoritma</h2>
+<p class="section-subtitle">
+  Penjelasan teori, rumus matematika, dan dasar pemikiran modifikasi Hill Cipher
+  dengan Dynamic Ciphertext Chaining berdasarkan penelitian Tugas Talenta Unggul.
+</p>
+
+<!-- ==================== 1. KRIPTOGRAFI ==================== -->
+<section class="card mb-3">
+  <h3>1. Kriptografi</h3>
+  <p>
+    <strong>Kriptografi</strong> (dari bahasa Yunani <em>kryptos</em> = tersembunyi,
+    <em>graphein</em> = menulis) adalah ilmu dan seni untuk menjaga kerahasiaan
+    informasi menggunakan teknik matematika. Kriptografi modern berada di persimpangan 
+    disiplin ilmu matematika, ilmu komputer, keamanan informasi, dan fisika (Stallings, 2022).
+  </p>
+  <p>Empat tujuan mendasar kriptografi beserta prinsip Shannon:</p>
+  <ul style="margin-left:20px; line-height:1.8;">
+    <li><strong>Kerahasiaan (Confidentiality)</strong> — menjamin informasi hanya dapat diakses oleh pihak yang memiliki otoritas atau kunci sah.</li>
+    <li><strong>Integritas (Integrity)</strong> — menjamin data tidak mengalami perubahan tanpa izin (manipulasi, penyisipan, penghapusan).</li>
+    <li><strong>Autentikasi (Authentication)</strong> — memastikan identitas pihak yang berkomunikasi dan keaslian informasi.</li>
+    <li><strong>Non-repudiasi (Non-repudiation)</strong> — menjamin pengirim tidak dapat menyangkal telah mengirim informasi.</li>
+  </ul>
+  <p class="mt-2">
+    Selain itu, algoritma yang baik harus memenuhi prinsip <strong>Konfusi</strong> (membuat hubungan plaintext-ciphertext menjadi rumit) dan <strong>Difusi</strong> (menyebarkan pengaruh plaintext ke seluruh ciphertext) (Shannon, 1949).
+  </p>
+</section>
+
+<!-- ==================== 2. HILL CIPHER ==================== -->
+<section class="card mb-3">
+  <h3>2. Hill Cipher</h3>
+  <p>
+    <strong>Hill Cipher</strong> ditemukan oleh Lester S. Hill pada tahun 1929.
+    Algoritma ini termasuk <em>polygraphic cipher</em>: mengenkripsi beberapa
+    karakter sekaligus dalam satu blok menggunakan operasi matriks. Keunggulan utamanya 
+    adalah kemampuannya memberikan efek difusi yang baik.
+  </p>
+
+  <h4 class="mt-2">2.1 Enkripsi Hill Cipher Klasik</h4>
+  <p>Untuk blok plaintext <code>P</code> berukuran 2 elemen dan matriks kunci <code>K</code> 2×2:</p>
+  <div class="result-panel">
+    <pre>C = K × P mod m</pre>
+  </div>
+  <p>
+    dengan <code>m</code> = ukuran alfabet (umumnya 26). Untuk blok <code>P = [p₁; p₂]</code>
+    dan matriks <code>K = [[a, b], [c, d]]</code>:
+  </p>
+  <div class="result-panel">
+    <pre>C₁ = (a·p₁ + b·p₂) mod m
+C₂ = (c·p₁ + d·p₂) mod m</pre>
+  </div>
+
+  <h4 class="mt-2">2.2 Dekripsi Hill Cipher Klasik</h4>
+  <div class="result-panel">
+    <pre>P = K⁻¹ × C mod m</pre>
+  </div>
+  <p>
+    <code>K⁻¹</code> adalah invers matriks <code>K</code> dalam modulo <code>m</code>.
+    Matriks <code>K</code> hanya bisa diinvers jika <code>det(K) ≠ 0</code> dan
+    <code>gcd(det(K), m) = 1</code>.
+  </p>
+
+  <h4 class="mt-2">2.3 Kelemahan Hill Cipher Klasik</h4>
+  <ul style="margin-left:20px; line-height:1.8;">
+    <li><strong>Kunci statis</strong> — kunci sama untuk semua blok → rentan terhadap <em>known-plaintext attack</em> (Sujarwo, 2024).</li>
+    <li><strong>Modulo 26</strong> — hanya mendukung 26 huruf alfabet, kurang sesuai untuk data teks modern.</li>
+    <li><strong>Ciphertext tidak selalu printable</strong> — sulit disimpan dan ditransmisikan dalam sistem berbasis teks (Sutoyo dkk., 2024).</li>
+  </ul>
+</section>
+
+<!-- ==================== 3. PRINTABLE ASCII ==================== -->
+<section class="card mb-3">
+  <h3>3. Printable ASCII (32–126)</h3>
+  <p>
+    <strong>ASCII</strong> (<em>American Standard Code for Information Interchange</em>)
+    adalah standar pengkodean karakter yang dikembangkan oleh ASA pada 1960-an.
+    Karakter <strong>printable</strong> berada pada rentang <strong>32–126</strong>,
+    terdiri dari 95 karakter: spasi, huruf, angka, tanda baca, dan simbol.
+  </p>
+  <p>
+    Modifikasi Hill Cipher pada penelitian ini menggunakan ruang karakter printable
+    ASCII dengan modulus <strong>95</strong>:
+  </p>
+  <div class="result-panel">
+    <pre>Rentang    : 32 sampai 126
+Jumlah     : 126 − 32 + 1 = 95 karakter
+Modulus    : 95</pre>
+  </div>
+
+  <h4 class="mt-2">Kenapa modulo 95?</h4>
+  <ul style="margin-left:20px; line-height:1.8;">
+    <li><strong>Perluasan ruang karakter</strong> — dari 26 huruf menjadi 95 karakter (Hamdani & Junaidi, 2020).</li>
+    <li><strong>Ciphertext printable</strong> — seluruh output aman disimpan di basis data teks dan antarmuka web.</li>
+    <li><strong>Fleksibilitas</strong> — mendukung huruf, angka, tanda baca, dan simbol.</li>
+  </ul>
+
+  <h4 class="mt-2">Normalisasi ke Printable ASCII</h4>
+  <p>
+    Setelah operasi matriks dan chaining, nilai dinormalisasi ke rentang 32–126 dengan rumus:
+  </p>
+  <div class="result-panel">
+    <pre>C = ((Z mod 95) + 32)</pre>
+  </div>
+  <p class="text-muted" style="font-size:13px;">
+    Catatan: JavaScript <code>%</code> bisa menghasilkan nilai negatif untuk operand negatif.
+    Kita pakai fungsi <code>mod(n, m) = ((n % m) + m) % m</code> agar hasil selalu 0..94.
+  </p>
+</section>
+
+<!-- ==================== 4. DYNAMIC KEY ==================== -->
+<section class="card mb-3">
+  <h3>4. Dynamic Key (Kunci Dinamis)</h3>
+  <p>
+    Pada Hill Cipher klasik, matriks kunci statis. Penelitian ini memperkenalkan
+    <strong>dua kunci dinamis</strong> yang dibangkitkan dari data login:
+    <code>k₁</code> dari username, dan <code>k₂</code> dari password.
+  </p>
+
+  <h4 class="mt-2">4.1 Kunci Pertama (k₁) dari Username</h4>
+  <p>
+    Username <code>U = (u₁, u₂, ..., u_m)</code> dikonversi ke nilai ASCII
+    <code>V = (v₁, v₂, ..., v_m)</code> dengan <code>vᵢ = ASCII(uᵢ)</code>.
+    Pembobotan posisi <code>i</code> (dimulai dari 1) membuat urutan karakter username sangat memengaruhi kunci.
+  </p>
+  <div class="result-panel">
+    <pre>k₁ = ( Σᵢ₌₁ᵐ i × vᵢ ) mod 95 + 32</pre>
+  </div>
+  <p>
+    Hasil <code>k₁</code> selalu berada di rentang 32–126 (printable ASCII) dan digunakan 
+    sebagai elemen pertama pada vektor inisialisasi <code>Z₀</code>.
+  </p>
+
+  <h4 class="mt-2">4.2 Kunci Kedua (k₂) dari Password</h4>
+  <p>
+    Password <code>P = (p₁, p₂, ..., p_n)</code> dikonversi ke ASCII. Bobot
+    menurun <code>(n − i + 1)</code> memberi penekanan pada karakter awal.
+  </p>
+  <div class="result-panel">
+    <pre>k₂ = ( Σᵢ₌₁ⁿ Pᵢ × (n − i + 1) ) mod 95 + 32</pre>
+  </div>
+  <p>
+    Bobot menurun membuat dua password dengan huruf yang sama tapi urutan berbeda
+    menghasilkan <code>k₂</code> yang berbeda. <code>k₂</code> menjadi elemen kedua pada vektor <code>Z₀</code>.
+  </p>
+</section>
+
+<!-- ==================== 5. DYNAMIC CIPHERTEXT CHAINING ==================== -->
+<section class="card mb-3">
+  <h3>5. Dynamic Ciphertext Chaining</h3>
+  <p>
+    Chaining adalah mekanisme yang menghubungkan setiap blok dengan blok
+    sebelumnya. Pada penelitian ini, ciphertext blok sebelumnya dipakai langsung
+    sebagai <em>key chaining</em> untuk blok berikutnya, berbeda dengan CBC yang menggunakan XOR.
+  </p>
+
+  <h4 class="mt-2">5.1 Vektor Awal (Z₀)</h4>
+  <div class="result-panel">
+    <pre>Z₀ = [k₁, k₂]ᵀ</pre>
+  </div>
+  <p>
+    <code>Z₀</code> adalah vektor kolom 2 elemen yang dibentuk dari dua kunci dinamis 
+    (k₁ dan k₂) hasil pembangkitan dari username dan password.
+  </p>
+
+  <h4 class="mt-2">5.2 Aturan Chaining</h4>
+  <p>Untuk blok pertama (j = 1):</p>
+  <div class="result-panel">
+    <pre>Z₁ = Y₁ + Z₀</pre>
+  </div>
+  <p>Untuk blok berikutnya (j &gt; 1):</p>
+  <div class="result-panel">
+    <pre>Zⱼ = Yⱼ + Cⱼ₋₁</pre>
+  </div>
+  <p>
+    <code>Yⱼ</code> = hasil perkalian matriks A × Pⱼ, dan
+    <code>Cⱼ₋₁</code> = ciphertext blok sebelumnya (setelah normalisasi). Penjumlahan 
+    bersifat <em>element-wise</em>.
+  </p>
+
+  <h4 class="mt-2">5.3 Efek Chaining</h4>
+  <ul style="margin-left:20px; line-height:1.8;">
+    <li><strong>Avalanche effect</strong> — perubahan 1 bit pada plaintext menyebar ke ciphertext blok tersebut dan blok-blok berikutnya.</li>
+    <li><strong>Ketergantungan urutan</strong> — blok tidak dapat didekripsi tanpa blok sebelumnya.</li>
+    <li><strong>Hilangnya pola</strong> — plaintext yang sama tidak selalu menghasilkan ciphertext yang sama.</li>
+  </ul>
+</section>
+
+<!-- ==================== 6. ALUR ENKRIPSI ==================== -->
+<section class="card mb-3">
+  <h3>6. Alur Enkripsi Lengkap</h3>
+  <div class="step">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <strong>Konversi Username ke ASCII</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>U = (u₁, ..., u_m) → V = (v₁, ..., v_m)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <strong>Pembentukan Kunci Pertama (k₁)</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>k₁ = ( Σ i × vᵢ ) mod 95 + 32</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <strong>Konversi Password ke ASCII</strong> (dengan padding 'X' jika panjang ganjil)
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>P = (p₁, ..., p_n) → (P₁, ..., P_n)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <strong>Pembentukan Kunci Kedua (k₂)</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>k₂ = ( Σ Pᵢ × (n − i + 1) ) mod 95 + 32</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <strong>Pembagian Plaintext menjadi Blok 2 Elemen</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>P₁ = [P₁; P₂], P₂ = [P₃; P₄], ...</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">6</div>
+    <div class="step-content">
+      <strong>Transformasi Matriks: Yⱼ = A × Pⱼ</strong>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">7</div>
+    <div class="step-content">
+      <strong>Dynamic Chaining</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>Z₁ = Y₁ + Z₀        (Z₀ = [k₁, k₂]ᵀ)
+Zⱼ = Yⱼ + Cⱼ₋₁       (j &gt; 1)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">8</div>
+    <div class="step-content">
+      <strong>Normalisasi Printable ASCII</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>cⱼ = ((Zⱼ mod 95) + 32)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">9</div>
+    <div class="step-content">
+      <strong>Konversi ke Karakter Ciphertext</strong>
+      <p class="text-muted" style="font-size:13px; margin-top:4px;">
+        Menggabungkan seluruh vektor cⱼ menjadi string ciphertext akhir.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 7. ALUR DEKRIPSI ==================== -->
+<section class="card mb-3">
+  <h3>7. Alur Dekripsi Lengkap</h3>
+  <p class="text-muted">
+    Dekripsi adalah kebalikan dari enkripsi. Diperlukan username dan password
+    asli untuk regenerasi kunci <code>k₁</code>, <code>k₂</code>, serta invers matriks A.
+  </p>
+
+  <div class="step">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <strong>Konversi Ciphertext ke ASCII</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>c = (c₁, ..., c_N) → C = (C₁, ..., C_N)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <strong>Pembagian Ciphertext menjadi Blok 2 Elemen</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>Cⱼ = [C₂ⱼ₋₁; C₂ⱼ]</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <strong>Regenerasi Kunci (k₁ dan k₂)</strong> dari username & password asli
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <strong>Tentukan Invers Matriks A⁻¹ mod 95</strong>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <strong>Menghilangkan Chaining Key</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>Y₁ = (C₁ − 32) − Z₀
+Yⱼ = (Cⱼ − 32) − Cⱼ₋₁     (j &gt; 1)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">6</div>
+    <div class="step-content">
+      <strong>Perkalian dengan Invers Matriks</strong>
+      <div class="result-panel" style="margin-top:6px;">
+        <pre>Pⱼ = ((A⁻¹ × Yⱼ − 32) mod 95) + 32</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">7</div>
+    <div class="step-content">
+      <strong>Konversi ke Karakter Plaintext & Hapus Padding</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 8. KESIMPULAN ==================== -->
+<section class="card mb-3">
+  <h3>8. Ringkasan Kontribusi</h3>
+  <div class="grid-2">
+    <div>
+      <h4>Kebaruan Penelitian</h4>
+      <ul style="margin-left:20px; line-height:1.8;">
+        <li>Ciphertext seluruhnya berada pada rentang printable ASCII (32–126).</li>
+        <li>Kunci dinamis dari username (pembobotan posisi naik) & password (pembobotan posisi turun).</li>
+        <li>Dynamic ciphertext chaining dengan vektor awal dinamis Z₀ = [k₁, k₂]ᵀ.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Manfaat</h4>
+      <ul style="margin-left:20px; line-height:1.8;">
+        <li>Aman disimpan dalam database teks dan antarmuka web.</li>
+        <li>Memiliki difusi yang baik .</li>
+        <li>Kompleksitas komputasi ringan (matriks 2×2).</li>
+        <li>Dapat diimplementasikan pada sistem autentikasi web/mobile.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<%- include('partials/footer') %>

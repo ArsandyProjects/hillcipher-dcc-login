@@ -1,0 +1,100 @@
+<%- include('partials/header', { title: title, active: active }) %>
+
+<h2 class="section-title">Simulasi Login</h2>
+<p class="section-subtitle">
+  Demonstrasi penggunaan algoritma pada sistem autentikasi. Password <em>tidak</em>
+  disimpan dalam bentuk plaintext, melainkan disimpan sebagai ciphertext printable
+  ASCII yang dapat dibandingkan saat login.
+</p>
+
+
+<!-- ==================== TAB NAVIGASI ==================== -->
+<div class="card">
+  <div style="display:flex; gap:8px; border-bottom:1px solid #e2e8f0; margin-bottom:20px;">
+    <button type="button" id="tabRegist" class="btn btn-sm btn-blue">Registrasi</button>
+    <button type="button" id="tabLogin"  class="btn btn-sm"
+            style="background:#e2e8f0; color:#0f172a;">Login</button>
+    <button type="button" id="tabUsers"  class="btn btn-sm"
+            style="background:#e2e8f0; color:#0f172a;">Daftar Akun Tersimpan</button>
+  </div>
+
+  <!-- ============ TAB: REGISTRASI ============ -->
+  <div id="panelRegist">
+    <h3>Registrasi Akun Baru</h3>
+    <p class="text-muted">Buat akun simulasi. Password akan dienkripsi sebelum disimpan.</p>
+
+    <form id="registForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" placeholder="contoh: budi" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="text" id="regPassword" placeholder="minimal 3 karakter" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Matriks Kunci A (2×2)</label>
+        <div class="matrix-input">
+          <input type="number" id="regA" value="1" required />
+          <input type="number" id="regB" value="2" required />
+          <input type="number" id="regC" value="1" required />
+          <input type="number" id="regD" value="3" required />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-blue">📝 Daftar</button>
+    </form>
+
+    <div id="registResult" class="mt-2"></div>
+  </div>
+
+  <!-- ============ TAB: LOGIN ============ -->
+  <div id="panelLogin" class="hidden">
+    <h3>Login</h3>
+    <p class="text-muted">Masukkan username dan password yang sama seperti saat registrasi.</p>
+
+    <form id="loginForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="logUsername">Username</label>
+          <input type="text" id="logUsername" placeholder="contoh: budi" required />
+        </div>
+        <div class="form-group">
+          <label for="logPassword">Password</label>
+          <input type="text" id="logPassword" placeholder="password" required />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-blue">🔑 Login</button>
+    </form>
+
+    <div id="loginResult" class="mt-2"></div>
+  </div>
+
+  <!-- ============ TAB: DAFTAR USER ============ -->
+  <div id="panelUsers" class="hidden">
+    <h3>Daftar Akun Tersimpan</h3>
+    <p class="text-muted">
+      Data ini disimpan di <code>localStorage</code> browser Anda (bukan di server).
+      Hapus dengan menekan tombol "Reset Semua Akun".
+    </p>
+
+    <div id="usersList" class="mt-2"></div>
+
+    <div class="mt-2">
+      <button type="button" id="clearUsersBtn" class="btn btn-sm"
+              style="background:#fee2e2; color:#991b1b;">
+        🗑️ Reset Semua Akun
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Script algoritma dan UI -->
+<script src="/js/crypto.js"></script>
+<script src="/js/simulation.js"></script>
+
+<%- include('partials/footer') %>

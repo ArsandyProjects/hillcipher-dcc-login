@@ -1,0 +1,146 @@
+<%- include('partials/header', { title: title, active: active }) %>
+
+<h2 class="section-title">Dekripsi</h2>
+<p class="section-subtitle">
+  Pulihkan <em>ciphertext</em> menjadi <em>plaintext</em> asli. Karena kunci
+  <code>k₂</code> diturunkan dari password, masukkan juga password asli yang
+  dipakai saat enkripsi.
+</p>
+
+<!-- ==================== FORM INPUT ==================== -->
+<div class="card">
+  <h3>Input</h3>
+
+  <form id="decryptForm">
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username"
+               placeholder="contoh: fsmuksw" required />
+        <small>Untuk regenerasi kunci pertama (k₁).</small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password Asli</label>
+        <input type="text" id="password" name="password"
+               placeholder="contoh: admin123" required />
+        <small>Untuk regenerasi kunci kedua (k₂).</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="ciphertext">Ciphertext</label>
+      <input type="text" id="ciphertext" name="ciphertext"
+             placeholder="contoh: ~6a#4'.T" required />
+      <small>String ciphertext yang dihasilkan dari proses enkripsi.</small>
+    </div>
+
+    <div class="form-group">
+      <label>Matriks Kunci A (2×2)</label>
+      <div class="matrix-input">
+        <input type="number" id="a" value="1" required />
+        <input type="number" id="b" value="2" required />
+        <input type="number" id="c" value="1" required />
+        <input type="number" id="d" value="3" required />
+      </div>
+      <small>Harus sama dengan matriks yang dipakai saat enkripsi.</small>
+    </div>
+
+    <div class="mt-2">
+      <button type="submit" class="btn btn-blue">🔓 Dekripsi</button>
+      <button type="button" id="resetBtn" class="btn btn-sm"
+              style="background:#e2e8f0; color:#0f172a;">Reset</button>
+      <button type="button" id="exampleBtn" class="btn btn-sm"
+              style="background:#e2e8f0; color:#0f172a;">Isi Contoh Proposal</button>
+    </div>
+  </form>
+</div>
+
+<!-- ==================== AREA HASIL ==================== -->
+<div id="resultArea" class="hidden">
+
+  <!-- Status matriks -->
+  <div id="matrixStatus"></div>
+
+  <!-- Plaintext hasil (highlight) -->
+  <div class="card" style="background: linear-gradient(135deg,#10b981,#059669); color:white;">
+    <h3 style="color:white;">Plaintext Hasil Dekripsi</h3>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <code id="plaintextFinal" class="text-mono"
+            style="background:rgba(255,255,255,0.18); padding:12px 16px; border-radius:8px;
+                   font-size:18px; flex:1; min-width:200px; word-break:break-all;"></code>
+      <button type="button" id="copyBtn" class="btn btn-primary">📋 Copy</button>
+    </div>
+    <p style="opacity:0.92; font-size:13px; margin-top:8px;">
+      Panjang: <span id="plainLength">0</span> karakter
+    </p>
+  </div>
+
+  <!-- Verifikasi round-trip -->
+  <div id="verificationBox"></div>
+
+  <!-- Detail perhitungan -->
+  <div class="card">
+    <h3>Rincian Perhitungan Dekripsi</h3>
+
+    <!-- 1. Ciphertext → ASCII -->
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <strong>Konversi Ciphertext ke ASCII</strong>
+        <div id="step1" class="mt-1"></div>
+      </div>
+    </div>
+
+    <!-- 2. Pembagian blok -->
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <strong>Pembagian Ciphertext Menjadi Blok 2 Elemen</strong>
+        <div id="step2" class="mt-1"></div>
+      </div>
+    </div>
+
+    <!-- 3. Regenerasi k1 & k2 -->
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <strong>Regenerasi Kunci k₁ dan k₂</strong>
+        <div id="step3" class="mt-1"></div>
+      </div>
+    </div>
+
+    <!-- 4. Invers matriks -->
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <strong>Invers Matriks A⁻¹ (mod 95)</strong>
+        <div id="step4" class="mt-1"></div>
+      </div>
+    </div>
+
+    <!-- 5. Penghilangan chaining + perkalian matriks + normalisasi -->
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <strong>Penghilangan Chaining + Perkalian A⁻¹ + Normalisasi</strong>
+        <div id="step5" class="mt-1"></div>
+      </div>
+    </div>
+
+    <!-- 6. Penggabungan plaintext -->
+    <div class="step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <strong>Penggabungan Karakter Plaintext</strong>
+        <div id="step6" class="mt-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Script algoritma dan UI -->
+<script src="/js/crypto.js"></script>
+<script src="/js/decryption.js"></script>
+
+<%- include('partials/footer') %>

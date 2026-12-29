@@ -1,0 +1,174 @@
+<%- include('partials/header', { title: title, active: active }) %>
+
+<h2 class="section-title">Pengujian Algoritma</h2>
+<p class="section-subtitle">
+  Empat jenis pengujian sesuai metode analisis data pada proposal:
+  validitas dekripsi, avalanche effect, sensitivitas kunci, dan waktu komputasi.
+</p>
+
+<!-- ==================== TAB NAVIGASI ==================== -->
+<div class="card">
+  <div style="display:flex; gap:8px; border-bottom:1px solid #e2e8f0; margin-bottom:20px; flex-wrap:wrap;">
+    <button type="button" id="tabValid"   class="btn btn-sm btn-blue">A. Validitas Dekripsi</button>
+    <button type="button" id="tabAval"    class="btn btn-sm" style="background:#e2e8f0; color:#0f172a;">B. Avalanche Effect</button>
+    <button type="button" id="tabSens"    class="btn btn-sm" style="background:#e2e8f0; color:#0f172a;">C. Sensitivitas Kunci</button>
+    <button type="button" id="tabTime"    class="btn btn-sm" style="background:#e2e8f0; color:#0f172a;">D. Waktu Komputasi</button>
+  </div>
+
+  <!-- ============ TAB A: VALIDITAS DEKRIPSI ============ -->
+  <div id="panelValid">
+    <h3>A. Validitas Dekripsi</h3>
+    <p class="text-muted">
+      Uji apakah ciphertext dapat didekripsi kembali menjadi plaintext asli.
+      Target: <strong>100%</strong>.
+    </p>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="validCount">Jumlah data uji</label>
+        <input type="number" id="validCount" value="20" min="1" max="200" />
+      </div>
+      <div class="form-group">
+        <label for="validLength">Panjang password (karakter)</label>
+        <input type="number" id="validLength" value="8" min="2" max="30" />
+      </div>
+    </div>
+
+    <button type="button" id="runValid" class="btn btn-blue">▶ Jalankan Pengujian</button>
+
+    <div id="validResult" class="mt-2"></div>
+  </div>
+
+  <!-- ============ TAB B: AVALANCHE EFFECT ============ -->
+  <div id="panelAval" class="hidden">
+    <h3>B. Avalanche Effect</h3>
+    <p class="text-muted">
+      Ubah 1 bit pada password, enkripsi ulang, hitung berapa persen bit ciphertext
+      berubah. Target: <strong>≈ 50%</strong> untuk difusi yang baik.
+    </p>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="avalUsername">Username</label>
+        <input type="text" id="avalUsername" value="fsmuksw" />
+      </div>
+      <div class="form-group">
+        <label for="avalPassword">Password awal</label>
+        <input type="text" id="avalPassword" value="admin123" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Matriks A</label>
+      <div class="matrix-input">
+        <input type="number" id="avalA" value="1" />
+        <input type="number" id="avalB" value="2" />
+        <input type="number" id="avalC" value="1" />
+        <input type="number" id="avalD" value="3" />
+      </div>
+    </div>
+
+    <div class="form-group">
+  <label for="avalBits">Jumlah Bit yang Di-flip:</label>
+  <select id="avalBits">
+    <option value="1" selected>1 Bit</option>
+    <option value="2">2 Bit</option>
+    <option value="3">3 Bit</option>
+    <option value="4">4 Bit</option>
+    <option value="5">5 Bit</option>
+     <option value="6">6 Bit</option>
+      <option value="7">7 Bit</option>
+       <option value="8">8 Bit</option>
+    
+  </select>
+</div>
+
+<div class="form-group">
+  <label for="avalTrials">Jumlah Percobaan:</label>
+  <input type="number" id="avalTrials" value="100" min="1" max="1000" />
+</div>
+
+    <button type="button" id="runAval" class="btn btn-blue">▶ Jalankan Pengujian</button>
+
+    <div id="avalResult" class="mt-2"></div>
+  </div>
+
+  <!-- ============ TAB C: SENSITIVITAS KUNCI ============ -->
+  <div id="panelSens" class="hidden">
+    <h3>C. Sensitivitas Kunci</h3>
+    <p class="text-muted">
+      Ubah 1 elemen matriks A, enkripsi ulang, hitung berapa persen bit ciphertext
+      berubah. Target: <strong>≈ 50%</strong> agar kunci sulit ditebak.
+    </p>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="sensUsername">Username</label>
+        <input type="text" id="sensUsername" value="fsmuksw" />
+      </div>
+      <div class="form-group">
+        <label for="sensPassword">Password</label>
+        <input type="text" id="sensPassword" value="admin123" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Matriks A awal</label>
+      <div class="matrix-input">
+        <input type="number" id="sensA" value="1" />
+        <input type="number" id="sensB" value="2" />
+        <input type="number" id="sensC" value="1" />
+        <input type="number" id="sensD" value="3" />
+      </div>
+    </div>
+
+    <button type="button" id="runSens" class="btn btn-blue">▶ Jalankan Pengujian</button>
+
+    <div id="sensResult" class="mt-2"></div>
+  </div>
+
+  <!-- ============ TAB D: WAKTU KOMPUTASI ============ -->
+  <div id="panelTime" class="hidden">
+    <h3>D. Waktu Komputasi</h3>
+    <p class="text-muted">
+      Ukur waktu enkripsi &amp; dekripsi untuk berbagai panjang password.
+      Setiap panjang diukur beberapa kali untuk melihat rata-rata dan standar deviasi.
+    </p>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="timeUsername">Username</label>
+        <input type="text" id="timeUsername" value="fsmuksw" />
+      </div>
+      <div class="form-group">
+        <label for="timeReps">Pengulangan per panjang</label>
+        <input type="number" id="timeReps" value="30" min="5" max="200" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Panjang password yang diuji (pisahkan dengan koma)</label>
+      <input type="text" id="timeLengths" value="3,6,9,12,15" />
+      <small>Contoh: 3,6,9,12,15</small>
+    </div>
+
+    <div class="form-group">
+      <label>Matriks A</label>
+      <div class="matrix-input">
+        <input type="number" id="timeA" value="1" />
+        <input type="number" id="timeB" value="2" />
+        <input type="number" id="timeC" value="1" />
+        <input type="number" id="timeD" value="3" />
+      </div>
+    </div>
+
+    <button type="button" id="runTime" class="btn btn-blue">▶ Jalankan Pengujian</button>
+
+    <div id="timeResult" class="mt-2"></div>
+  </div>
+</div>
+
+<script src="/js/crypto.js"></script>
+<script src="/js/testing.js"></script>
+
+<%- include('partials/footer') %>

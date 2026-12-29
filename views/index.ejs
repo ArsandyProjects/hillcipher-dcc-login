@@ -1,0 +1,80 @@
+<%- include('partials/header', { title: title, active: active }) %>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <!-- Logo kampus (2 logo) -->
+  <div class="hero-logos">
+    <figure class="logo-item">
+      <img src="/img/logo-uksw.png" alt="Logo Kampus 1" class="hero-logo">
+      <figcaption>UKSW</figcaption>
+    </figure>
+    <span class="logo-divider" aria-hidden="true"></span>
+    <figure class="logo-item">
+      <img src="/img/logo-fsm.png" alt="Logo Kampus 2" class="hero-logo">
+      <figcaption>FSM</figcaption>
+    </figure>
+  </div>
+
+  <h1>Pengamanan Data Login</h1>
+  <h2>Modifikasi Hill Cipher dengan Dynamic Ciphertext Chaining</h2>
+  <p>
+    Website simulasi kriptografi untuk mengamankan data login (username & password)
+    menggunakan perluasan Hill Cipher pada ruang karakter <em>printable ASCII</em>,
+    kunci dinamis, dan mekanisme <em>dynamic ciphertext chaining</em>.
+  </p>
+  <div class="hero-buttons">
+    <a href="/encrypt" class="btn btn-primary">Mulai Enkripsi</a>
+    <a href="/decrypt" class="btn btn-outline">Mulai Dekripsi</a>
+  </div>
+</section>
+
+<!-- ==================== STYLE (khusus logo) ==================== -->
+<style>
+  .hero-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .hero-logo {
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+  }
+
+    /* background logo */
+  .hero-logo {
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+    background-color: #ffffff; 
+    padding: 8px;             
+    border-radius: 8px;        
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+  }
+  
+  .logo-divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  .logo-item figcaption {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    text-align: center;
+  }
+</style>
+
+<%- include('partials/footer') %>

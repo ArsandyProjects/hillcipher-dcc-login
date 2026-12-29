@@ -1,0 +1,23 @@
+{
+  "name": "crypto-web",
+  "version": "1.0.0",
+  "description": "Website simulasi kriptografi: Pengamanan Data Login Menggunakan Metode Modifikasi Hill Cipher dengan Dynamic Ciphertext Chaining",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "kriptografi",
+    "hill-cipher",
+    "printable-ascii",
+    "dynamic-ciphertext-chaining",
+    "tugas-akhir"
+  ],
+  "author": "Arsandy Jati Pratama (662023003)",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}
